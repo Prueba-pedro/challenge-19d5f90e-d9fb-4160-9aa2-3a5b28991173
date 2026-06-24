@@ -1,0 +1,48 @@
+openapi: 3.0.1
+info:
+  title: Banking API
+  version: 1.0.0
+paths:
+  /api/accounts/{id}:
+    get:
+      summary: Consultar saldo de una cuenta por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Saldo consultado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDTO'
+        '404':
+          description: Cuenta no encontrada
+  /api/accounts:
+    get:
+      summary: Listar transacciones de todas las cuentas
+      responses:
+        '200':
+          description: Transacciones listadas exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AccountDTO'
+        '404':
+          description: No se encontraron transacciones
+components:
+  schemas:
+    AccountDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        balance:
+          type: number
+          example: 1000.0
